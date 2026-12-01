@@ -717,18 +717,797 @@
 // }
 
 // 水仙花数
+// int main()
+// {
+//     for (int a = 100; a <= 1000000; a++)
+//     {
+//         int s;
+//         int arr[7] = {0};
+//         int Sn = 0;
+//         int tmp = a;
+//         int i = 0;
 
+//         for (; tmp > 0; i++)
+//         {
+//             s = tmp % 10;
+//             tmp = tmp / 10;
+//             arr[i] = s;
+//             // printf("%d \n", arr[i]);
+//         }
+
+//         for (int m = 0; m <= i; m++)
+//         {
+//             int tmp = 1;
+//             for (int j = 0; j < i; j++)
+//             {
+//                 tmp *= arr[m];
+//             }
+//             Sn += tmp;
+//         }
+
+//         if (a == Sn)
+//         {
+//             printf("%d是水仙花数。\n", a);
+//         }
+//     }
+//     return 0;
+// }
+
+// 求Sn=a+aa+aaa+aaaa+aaaaa的前5项之和，其中a是一个数字
+// int main()
+// {
+//     int a = 0;
+//     scanf("%d", &a);
+//     int Sn = 0;
+
+//     for (int i = 0; i < 5; i++)
+//     {
+//         int tmp = a;
+//         int b = a;
+//         for (int j = 0; j < i; j++)
+//         {
+//             b = b * 10;
+//             tmp += b;
+//         }
+//         Sn += tmp;
+//     }
+//     printf("%d", Sn);
+
+//     return 0;
+// }
+
+// 字符逆序
+// 输出一个字符串，表示将输入字符串 s翻转后的结果。
+// int main()
+// {
+
+//     char arr[10000] = {0};
+//     int i = 0;
+//     for (; i < 10000; i++)
+//     {
+//         scanf("%c", &arr[i]);
+//         if (arr[i] == '\n')
+//         {
+//             break;
+//         }
+//     }
+//     int a = i;
+
+//     for (int i = (a-1); i >= 0; i--)
+//     {
+//         printf("%c", arr[i]);
+//     }
+
+//     return 0;
+// }
+
+// 斐波那契
+// void fun(int n)
+// {
+//     int arr[n];
+//     arr[0] = 0;
+//     arr[1] = 1;
+
+//     for (int i = 2; i <= n; i++)
+//     {
+//         arr[i] = arr[i - 1] + arr[i - 2];
+//     }
+
+//     printf("%d\n", arr[n]);
+// }
+
+// int re_fun(int n)
+// {
+//     if (n == 0)
+//         return 0;
+//     if (n == 1)
+//         return 1;
+//     n = re_fun(n - 1) + re_fun(n - 2);
+//     return n;
+// }
+
+// int main()
+// {
+//     int n = 0;
+//     scanf("%d", &n);
+
+//     fun(n); // 非递归
+//     int b;
+//     b = re_fun(n); // 递归
+//     printf("%d", b);
+
+//     return 0;
+// }
+
+// 编写一个函数实现n的k次方，使用递归实现。
+// int fun(int n, int k)
+// {
+//     if(k<=0)
+// return 1;
+
+//     return n*=fun(n,k-1);
+// }
+// int main()
+// {
+//     int n, k;
+//     scanf("%d %d", &n, &k);
+//     if (n > 0 && k > 0)
+//     {
+//         int b = fun(n, k);
+//         printf("%d", b);
+//     }else{
+//         printf("n,k必须为正整数。");
+//     }
+//     return 0;
+// }
+
+// 写一个递归函数DigitSum(n)，输入一个非负整数，返回组成它的数字之和
+// int Digitsum(int n)
+// {
+//     int sum = 0;
+//     sum = n % 10;
+//     if (n == 0)
+//         return 0;
+//     return sum += Digitsum(n/10);
+// }
+// int main()
+// {
+//     int n;
+//     scanf("%d", &n);
+
+//     int b = Digitsum(n);
+//     printf("%d", b);
+
+//     return 0;
+// }
+
+// 递归方式实现打印一个整数的每一位
+// int print(int n)
+// {
+//     if (n == 0)
+//         return 0;
+//     printf("%d ", n % 10);
+//     return print(n / 10);
+// }
+
+// int main()
+// {
+//     int n;
+//     scanf("%d", &n);
+
+//     int b = print(n);
+
+//     return 0;
+// }
+
+// int main()
+// {
+//     printf("%d",9^3);
+//     printf("%d",12&5);
+
+//     return 0;
+// }
+
+// 在一个整型数组中，只有一个数字出现一次，其他数组都是成对出现的，请找出那个只出现一次的数字。
+// int main()
+// {
+//     int arr[9] = {1, 2, 3, 4, 5, 1, 2, 3, 4};
+//     int arr1[9] = {0};
+
+//     for (int i = 0; i < 9; i++)
+//     {
+//         int count = 0;
+//         for (int j = 0; j < 9; j++)
+//         {
+//             if (arr[i] == arr[j])
+//                 count++;
+//         }
+//         if (count == 1)
+//             arr1[i] = 1;
+//         if (count == 2)
+//             arr1[i] = 0;
+
+//         if (arr1[i] == 1)
+//             printf("%d %d", i, arr[i]);
+//     }
+
+//     return 0;
+// }
+
+// 不允许创建临时变量，交换两个整数的内容
+// int main()
+// {
+//     int a = 3;
+//     int b = 5;
+
+//     a = a ^ b;
+//     b = b ^ a;
+//     a = a ^ b;
+//     printf("%d %d", a, b);
+
+//     return 0;
+// }
+
+// 写一个函数打印arr数组的内容，不使用数组下标，使用指针。
+// int main()
+// {
+//     int arr[10]={1,2,3,4,5,6,7,8,9,10};
+//     for(int i=0;i<=9;i++)
+//     {
+//         int *p=arr;
+//         printf("%d ",*(p+i));
+//     }
+
+//     return 0;
+// }
+
+// 写一个函数判断当前机器是大端还是小端，如果是小端返回1，如果是大端返回0.
+// #include <stdint.h>
+
+// int is_little_endian(void)
+// {
+//     const uint32_t x = 1u;
+//     return *(const uint8_t *)&x == 1;
+// }
+
+// int main(void)
+// {
+//     if (is_little_endian())
+//         printf("小端\n");
+//     else
+//         printf("大端\n");
+
+//     /* 打印一个已知值的字节布局，直观确认 */
+//     uint32_t v = 0x11223344u;
+//     const uint8_t *p = (const uint8_t *)&v;
+//     for (int i = 0; i < 4; i++)
+//         printf("%02X ", p[i]);
+//     printf("\n");     /* 小端：44 33 22 11   大端：11 22 33 44 */
+
+//     return 0;
+// }
+
+// 输入一个整数 n ，输出该数32位二进制表示中1的个数。其中负数用补码表示。
+// int main()
+// {
+//     int count = 0;
+//     int a = 1;
+//     int n;
+//     scanf("%d", &n);
+
+//     while (a != 0)
+//     {
+//         if (a == (a & n))
+//         {
+//             count++;
+//         }
+//         a = a << 1;
+//     }
+//     printf("%d", count);
+
+//     return 0;
+// }
+
+// 获取一个整数二进制序列中所有的偶数位和奇数位，分别打印出二进制序列
+// int main()
+// {
+//     int a = 1;
+//     int n;
+//     int arr[32] = {0};
+//     scanf("%d", &n);
+
+//     for (int i = 0; a != 0; i++)
+//     {
+//         if (a == (a & n))
+//             arr[i] = 1;
+//         else
+//             arr[i] = 0;
+//         a = a << 1;
+//     }
+
+//     printf("偶数项：");
+//     for (int i = 0; i < 32; i++)
+//     {
+//         if ((i % 2) == 0)
+//             printf("%d ", arr[i]);
+//     }
+//     printf("\n");
+//     printf("奇数项: ");
+//     for (int i = 0; i < 32; i++)
+//     {
+//         if ((i % 2) == 1)
+//             printf("%d ", arr[i]);
+//     }
+
+//     return 0;
+// }
+
+// 输入两个整数，求两个整数二进制格式有多少个位不同
+// int main()
+// {
+//     int a, b;
+//     int c = 1;
+//     int count = 0;
+//     scanf("%d %d", &a, &b);
+
+//     while (c != 0)
+//     {
+//         if ((a & c) != (b & c))
+//             count++;
+//         c = c << 1;
+//     }
+//     printf("%d", count);
+
+//     return 0;
+// }
+
+// 冒泡排序
+// int main()
+// {
+//     int arr[5] = {5, 4, 3, 2, 1};
+
+//     for (int j = 0; j < 5; j++)
+//     {
+//         for (int i = 0; i < 4; i++)
+//         {
+//             if (arr[i] > arr[i + 1])
+//             {
+//                 int a = arr[i + 1];
+//                 arr[i + 1] = arr[i];
+//                 arr[i] = a;
+//             }
+//         }
+//     }
+//     for (int i = 0; i < 5; i++)
+//         printf("%d", arr[i]);
+
+//     return 0;
+// }
+
+// 写一个函数，判断一个字符串是否为另外一个字符串旋转之后的字符串。
+// 例如：给定s1 =AABCD和s2 = BCDAA，返回1
+// 给定s1=abcd和s2=ACBD，返回0.
+// int fun(char arr[], int n)
+// {
+//     for (int i = 0; i < n; i++)
+//     {
+//         char a = arr[0];
+//         for (int j = 0; j < 4; j++)
+//         {
+//             arr[j] = arr[j + 1];
+//         }
+//         arr[4] = a;
+//     }
+
+//     char arr1[5] = {0};
+//     scanf("%s", arr1);
+
+//     for (int i = 0; i < 5; i++)
+//     {
+//         if (arr[i] != arr1[i])
+//             return 0;
+//     }
+
+//     return 1;
+// }
+
+// int main()
+// {
+//     char arr[5] = {0};
+//     int n;
+//     for (int i = 0; i < 5; i++)
+//         scanf("%c", &arr[i]);
+//     scanf("%d", &n);
+
+//     int a = fun(arr, n);
+
+//     printf("%d", a);
+
+//     return 0;
+// }
+
+// qsort使用
+// int fun(const void *a, const void *b)
+// {
+//     int x = *(const int *)a;
+//     int y = *(const int *)b;
+//     return (x > y) - (x < y);
+// }
+// int main()
+// {
+//     int arr[5] = {5, 4, 3, 2, 1};
+//     qsort(arr, 5, sizeof(arr[0]), fun);
+
+//     for (int i = 0; i < 5; i++)
+//         printf("%d", arr[i]);
+//     return 0;
+// }
+
+// qsort模拟
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* 通用交换：按字节交换，size 是元素字节数 */
+// static void swap_bytes(void *a, void *b, size_t size)
+// {
+//     unsigned char *pa = (unsigned char *)a;
+//     unsigned char *pb = (unsigned char *)b;
+//     while (size--)
+//     {
+//         unsigned char t = *pa;
+//         *pa++ = *pb;
+//         *pb++ = t;
+//     }
+// }
+
+/* 模拟 qsort：冒泡版，签名与标准库一致 */
+// void my_qsort(void *base, size_t nmemb, size_t size,
+//               int (*cmp)(const void *, const void *))
+// {
+//     if (base == NULL || cmp == NULL || size == 0 || nmemb < 2)
+//         return;
+
+//     char *p = (char *)base;
+
+//     for (size_t i = 0; i + 1 < nmemb; ++i)
+//         for (size_t j = 0; j + 1 < nmemb - i; ++j) {
+//             char *cur  = p + j * size;
+//             char *next = p + (j + 1) * size;
+//             if (cmp(cur, next) > 0)
+//                 swap_bytes(cur, next, size);
+//         }
+// }
+
+// /* int 升序比较 */
+// static int cmp_int(const void *a, const void *b)
+// {
+//     int x = *(const int *)a;
+//     int y = *(const int *)b;
+//     return (x > y) - (x < y);
+// }
+
+// /* 打印 */
+// static void show(const char *tag, const int *a, size_t n)
+// {
+//     printf("%s", tag);
+//     for (size_t i = 0; i < n; ++i)
+//         printf("%d%c", a[i], (i + 1 == n) ? '\n' : ' ');
+// }
+
+// int main(void)
+// {
+//     int a[] = {42, 17, 93, 8, 56, 23, 71, 4, 8, 17};
+//     size_t n = sizeof a / sizeof a[0];
+
+//     show("before : ", a, n);
+//     my_qsort(a, n, sizeof a[0], cmp_int);
+//     show("after  : ", a, n);
+
+//     /* 和标准库对比 */
+//     int b[] = {42, 17, 93, 8, 56, 23, 71, 4, 8, 17};
+//     qsort(b, n, sizeof b[0], cmp_int);
+//     printf("same as stdlib : %s\n",
+//            memcmp(a, b, sizeof a) == 0 ? "YES" : "NO");
+
+//     /* 边界 */
+//     int one = 5;
+//     my_qsort(&one, 1, sizeof one, cmp_int);
+//     my_qsort(NULL, 0, 0, cmp_int);
+//     printf("edge cases : survived\n");
+
+//     return 0;
+// }
+
+// KiKi想获得某年某月有多少天，请帮他编程实现。输入年份和月份，计算这一年这个月有多少天。
+//  int fun(int year)
+//  {
+//      if (((year % 4 == 0) && (year % 100 != 0)) || year % 400 == 0)
+//          return 29;
+//      return 28;
+//  }
+//  int main()
+//  {
+//      int year, month, day;
+//      while (scanf("%d %d", &year, &month) == 2)
+//      {
+
+//         switch (month)
+//         {
+//         case 1:
+//         case 3:
+//         case 5:
+//         case 7:
+//         case 8:
+//         case 10:
+//         case 12:
+//             day = 31;
+//             break;
+//         case 4:
+//         case 6:
+//         case 9:
+//         case 11:
+//             day = 30;
+//             break;
+//         default:
+//             day = fun(year);
+//         }
+
+//         printf("%d\n", day);
+//     }
+//     return 0;
+// }
+
+// int main()
+// {
+//     int arr[10]={1,2,3,4,5,1,2,3,4,6};
+//     int arr1[10]={0};
+//     int count=0;
+
+//     for(int i=0;i<10;i++)
+//     {
+//         arr1[i]=arr[i];
+//         count =0;
+//         for(int j=0;j<10;j++)
+//         {
+//             if(arr1[i]==arr[j])
+//             count++;
+//         }
+//         if(count == 1)
+//         printf("%d\n",arr[i]);
+//     }
+
+//     return 0;
+// }
+
+// 有一个数字矩阵，矩阵的每行从左到右是递增的，矩阵从上到下是递增的，请编写程序在这样的矩阵中查找某个数字是否存在。
+// int main()
+// {
+//     int arr[4][4] = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13};
+//     int a,count=0;
+//     scanf("%d", &a);
+
+//     for (int i = 0; i < 4; i++)
+//     {
+//         for (int j = 0; j < 4; j++)
+//         {
+//             if (a == arr[i][j])
+//             {
+//                 printf("%d", arr[i][j]);
+//                 count++;
+//                 break;
+//             }
+//         }
+//     }
+//     if(count==0)
+//     printf("NO");
+
+//     return 0;
+// }
+
+// 杨辉三角
+// int main()
+// {
+//     int arr[10] = {0};
+//     int arr1[10] = {0};
+// int *arr = malloc(1 * sizeof(int));
+// if (arr == NULL)
+//     return 1;
+
+//     for (int i = 0; i < 10; i++)
+//     {
+//         // int *tmp = realloc(arr, i * sizeof(int));
+//         // if (tmp == NULL)
+//         // {
+//         //     free(arr);
+//         //     return 1;
+//         // }
+//         // arr = tmp;
+
+//         arr[0] = arr[i] = 1;
+
+//         for (int n = 0; n <= i; n++)
+//             arr1[n] = arr[n];
+
+//         for (int j = 1; j < i; j++)
+//         {
+
+//             arr[j] = arr1[j] + arr1[j - 1];
+//         }
+
+//         for (int j = 0; j <= i; j++)
+//             arr1[j] = arr[j];
+
+//         for (int j = 0; j <= i; j++)
+//             printf("%d", arr[j]);
+//         printf("\n");
+//     }
+
+//     // free(arr);
+
+//     return 0;
+// }
+
+//
+// int main() {
+//     char killer;
+
+//     // 遍历 4 个嫌疑人
+//     for (killer = 'A'; killer <= 'D'; killer++) {
+//         // 将四个人的供词转化为逻辑表达式，真为1，假为0
+//         // A说：不是我 (killer != 'A')
+//         // B说：是C (killer == 'C')
+//         // C说：是D (killer == 'D')
+//         // D说：C在胡说 (C胡说即killer != 'D')
+
+//         int true_count = (killer != 'A') +
+//                          (killer == 'C') +
+//                          (killer == 'D') +
+//                          (killer != 'D');
+
+//         // 如果恰好有3个人说了真话
+//         if (true_count == 3) {
+//             printf("确定凶手是: %c\n", killer);
+//         }
+//     }
+
+//     return 0;
+// }
+
+// strlen模拟
+// int my_strlen(char arr[])
+// {
+//     int count = 0;
+//     for (int i = 0; i >= 0; i++)
+//     {
+//         if (arr[i] != 0)
+//         {
+//             count++;
+//         }
+//         else
+//         {
+//             break;
+//         }
+//     }
+
+//     return count;
+// }
+// int main()
+// {
+//     char arr[10] = {0};
+//     scanf("%s", arr);
+//     int b=strlen(arr);
+//     int a = my_strlen(arr);
+
+//     printf("%d %d", a,b);
+
+//     return 0;
+// }
+
+// strcpy模拟
+// char *my_strcpy(char *dst, const char *src)
+// {
+//     char *ret = dst;
+//     while ((*dst++ = *src++) != '\0')
+//         ;
+//     return ret;
+// }
+
+// int main(void)
+// {
+//     char buf[256];
+
+//     /* 读第一个串：%255s 限宽，最多写 255 个字符 + '\0' */
+//     if (scanf("%255s", buf) != 1)
+//         return 1;
+
+//     char *arr = malloc(strlen(buf) + 1);       /* 按实际长度分配 */
+//     if (arr == NULL)
+//         return 1;
+//     my_strcpy(arr, buf);
+
+//     /* 读第二个串 */
+//     if (scanf("%255s", buf) != 1) {
+//         free(arr);
+//         return 1;
+//     }
+
+//     char *arr1 = malloc(strlen(buf) + 1);
+//     if (arr1 == NULL) {
+//         free(arr);
+//         return 1;
+//     }
+//     my_strcpy(arr1, buf);
+
+//     printf("arr  = %s\n", arr);
+//     printf("arr1 = %s\n", arr1);
+
+//     free(arr);
+//     free(arr1);
+//     return 0;
+// }
+
+//你用c语言写一个通过scanf输入的字符串大小，来申请空间的代码
+// #include <stdio.h>
+// #include <stdlib.h>
+// #include <string.h>
+
+// int main(void)
+// {
+//     int size = 0;
+
+//     printf("请输入字符串的最大长度: ");
+//     if (scanf("%d", &size) != 1) {
+//         fprintf(stderr, "输入无效：请输入一个整数。\n");
+//         return 1;
+//     }
+
+//     if (size <= 0) {
+//         fprintf(stderr, "长度必须大于 0。\n");
+//         return 1;
+//     }
+
+//     /* +1 用于存放字符串结尾的 '\0' */
+//     char *str = malloc((size_t)size + 1);
+//     if (str == NULL) {
+//         fprintf(stderr, "内存分配失败。\n");
+//         return 1;
+//     }
+
+//     /*
+//      * 动态生成 scanf 格式串，例如 size=12 时得到 " %12[^\n]"。
+//      * 宽度限制为 size，最多只读入 size 个字符，避免缓冲区溢出；
+//      * 前面的空格跳过输入长度后残留的换行符；
+//      * %[^\n] 可以读取包含空格的整行内容。
+//      */
+//     char fmt[32];
+//     if (snprintf(fmt, sizeof fmt, " %%%d[^\n]", size) >= (int)sizeof fmt) {
+//         fprintf(stderr, "长度过大，无法构造输入格式。\n");
+//         free(str);
+//         return 1;
+//     }
+
+//     printf("请输入字符串（最多 %d 个字符）: ", size);
+//     if (scanf(fmt, str) != 1) {
+//         fprintf(stderr, "读取字符串失败（可能输入为空）。\n");
+//         free(str);
+//         return 1;
+//     }
+
+//     printf("你输入的字符串是: \"%s\"\n", str);
+//     printf("申请的空间: %zu 字节\n", (size_t)size + 1);
+//     printf("实际字符串长度: %zu\n", strlen(str));
+
+//     free(str);
+//     str = NULL;
+
+//     return 0;
+// }
+//模拟strcmp
+// 以字典序比较两个空终止字节字符串。
+// 结果的正负号是被比较的字符串中首对不同字符（都转译成 unsigned char）的值间的差值的正负号。
+// 若 lhs 或 rhs 不是指向空终止字节字符串的指针，则行为未定义。
 int main()
 {
-    int a = 153;
-    int s;
-
-    for (int i = 0; s >= 0; i++)
-    {
-        s = a / (1e1);
-    }
-
-    printf("%d", a);
-
-    return 0;
+    scanf()
 }
