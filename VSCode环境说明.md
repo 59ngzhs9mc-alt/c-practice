@@ -181,6 +181,16 @@ gcc -g -Wall -finput-charset=UTF-8 -fexec-charset=GBK x.c -o x.exe
 
 让 VS Code 新建文件默认用 CRLF，和仓库根目录 `.gitattributes`（`* text=auto eol=crlf`）保持一致。
 
+### 用户级 `keybindings.json`（不在仓库里）
+
+路径：`C:\Users\Hello\AppData\Roaming\Code\User\keybindings.json`
+
+```jsonc
+{ "key": "ctrl+f11", "command": "workbench.action.debug.stepOver", "when": "inDebugMode" }
+```
+
+用途：调试时按 `Ctrl+F11` 单步跳过。**VS Code 不能把鼠标键绑成快捷键**，所以鼠标侧键要由 X-Mouse Button Control（XMBC，便携版在 `E:\Tools\XMouseButtonControl`）转换：给 `Code.exe` 建 profile → `Mouse Button 4` → `Simulated Keys` → `{CTRL}{F11}`。这样侧键只在 VS Code 窗口里发 `Ctrl+F11`，不影响其他程序。
+
 ## 7. 踩过的坑（按出现频率）
 
 1. **桌面自动化改 VS Code 编辑器有风险**：曾经把一份 README 覆盖成一行，还触发过一次文件变 0 字节。要改文件用编辑器或命令行写，别用模拟按键往里打字。
