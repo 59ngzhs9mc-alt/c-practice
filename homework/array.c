@@ -1447,67 +1447,731 @@
 //     return 0;
 // }
 
-//你用c语言写一个通过scanf输入的字符串大小，来申请空间的代码
+// 你用c语言写一个通过scanf输入的字符串大小，来申请空间的代码
 // #include <stdio.h>
 // #include <stdlib.h>
-// #include <string.h>
+// #include <stdint.h>
 
 // int main(void)
 // {
-//     int size = 0;
+//     size_t cap = 16; /* 初始容量，不够时自动翻倍 */
+//     size_t len = 0;
+//     char *str = malloc(cap);
 
-//     printf("请输入字符串的最大长度: ");
-//     if (scanf("%d", &size) != 1) {
-//         fprintf(stderr, "输入无效：请输入一个整数。\n");
-//         return 1;
-//     }
-
-//     if (size <= 0) {
-//         fprintf(stderr, "长度必须大于 0。\n");
-//         return 1;
-//     }
-
-//     /* +1 用于存放字符串结尾的 '\0' */
-//     char *str = malloc((size_t)size + 1);
-//     if (str == NULL) {
+//     if (str == NULL)
+//     {
 //         fprintf(stderr, "内存分配失败。\n");
 //         return 1;
 //     }
 
-//     /*
-//      * 动态生成 scanf 格式串，例如 size=12 时得到 " %12[^\n]"。
-//      * 宽度限制为 size，最多只读入 size 个字符，避免缓冲区溢出；
-//      * 前面的空格跳过输入长度后残留的换行符；
-//      * %[^\n] 可以读取包含空格的整行内容。
-//      */
-//     char fmt[32];
-//     if (snprintf(fmt, sizeof fmt, " %%%d[^\n]", size) >= (int)sizeof fmt) {
-//         fprintf(stderr, "长度过大，无法构造输入格式。\n");
-//         free(str);
-//         return 1;
+//     printf("请输入字符串: ");
+
+//     /* 逐字符读取，直到换行或输入结束 */
+//     char ch;
+//     while (scanf("%c", &ch) == 1 && ch != '\n')
+//     {
+//         /* 需要给当前字符和结尾的 '\0' 都留出空间 */
+//         if (len + 1 >= cap)
+//         {
+//             if (cap > SIZE_MAX / 2)
+//             {
+//                 fprintf(stderr, "字符串过长，无法继续扩容。\n");
+//                 free(str);
+//                 return 1;
+//             }
+
+//             size_t new_cap = cap * 2;
+
+//             /* 不要直接 str = realloc(...)：
+//                realloc 失败时原指针仍然有效，直接覆盖会丢失它 */
+//             char *tmp = realloc(str, new_cap);
+//             if (tmp == NULL)
+//             {
+//                 fprintf(stderr, "内存分配失败。\n");
+//                 free(str);
+//                 return 1;
+//             }
+
+//             str = tmp;
+//             cap = new_cap;
+//         }
+
+//         str[len++] = ch;
 //     }
 
-//     printf("请输入字符串（最多 %d 个字符）: ", size);
-//     if (scanf(fmt, str) != 1) {
-//         fprintf(stderr, "读取字符串失败（可能输入为空）。\n");
-//         free(str);
-//         return 1;
+//     /* Windows 文本输入可能留下 '\r'，这里去掉它 */
+//     if (len > 0 && str[len - 1] == '\r')
+//     {
+//         len--;
+//     }
+//     str[len] = '\0';
+
+//     /* 可选：把容量收缩到刚好 len + 1 字节 */
+//     if (len + 1 < cap)
+//     {
+//         char *tmp = realloc(str, len + 1);
+//         if (tmp != NULL)
+//         {
+//             str = tmp;
+//             cap = len + 1;
+//         }
 //     }
 
 //     printf("你输入的字符串是: \"%s\"\n", str);
-//     printf("申请的空间: %zu 字节\n", (size_t)size + 1);
-//     printf("实际字符串长度: %zu\n", strlen(str));
+//     printf("字符串长度: %zu\n", len);
+//     printf("最终申请空间: %zu 字节\n", cap);
 
 //     free(str);
 //     str = NULL;
 
 //     return 0;
 // }
-//模拟strcmp
-// 以字典序比较两个空终止字节字符串。
-// 结果的正负号是被比较的字符串中首对不同字符（都转译成 unsigned char）的值间的差值的正负号。
-// 若 lhs 或 rhs 不是指向空终止字节字符串的指针，则行为未定义。
-int main()
-{
-    scanf()
-}
+
+// 模拟strcmp
+//  以字典序比较两个空终止字节字符串。
+//  结果的正负号是被比较的字符串中首对不同字符（都转译成 unsigned char）的值间的差值的正负号。
+//  若 lhs 或 rhs 不是指向空终止字节字符串的指针，则行为未定义。
+// int my_scanf(char *arr, int a)
+// {
+//     int i = 0;
+//     while (scanf("%c", &arr[i]) == 1 && arr[i] != '\n')
+//     {
+//         // 申请新空间
+//         if (i + 1 >= a)
+//         {
+//             size_t new_a = a * 2;
+//             char *tmp = realloc(arr, new_a);
+//             if (tmp == NULL)
+//             {
+//                 free(arr);
+//                 return 1;
+//             }
+
+//             arr = tmp;
+//             a = new_a;
+//         }
+//         i++;
+//     }
+// }
+
+// void my_printf(char *arr)
+// {
+//     for (int i = 0; i < 10; i++)
+//     {
+//         printf(" %c", arr[i]);
+//     }
+// }
+
+// int my_strcmp(const char *arr, const char *arr1)
+// {
+//     for (int i = 0; i < 10; i++)
+//     {
+//         if (arr[i] == arr1[i])
+//             continue;
+//         if ((arr[i] - arr1[i]) < 0)
+//             return -1;
+//         if ((arr[i] - arr1[i]) > 0)
+//             return 1;
+//     }
+//     return 0;
+// }
+// int main()
+// {
+//     int a = 16;
+//     char *arr = malloc(a * sizeof(char));
+//     if (arr == NULL)
+//         return 1;
+//     char *arr1 = malloc(a * sizeof(char));
+//     if (arr1 == NULL)
+//         return 1;
+
+//     my_scanf(arr, a);
+//     my_scanf(arr1, a);
+
+//     int b = my_strcmp(arr, arr1);
+//     // my_printf(arr);
+
+//     printf("%d", b);
+
+//     return 0;
+// }
+
+// 模拟实现strcat
+// #define MAX 120
+
+// char *my_malloc(int a)
+// {
+//     if (a <= 0 || a > MAX)
+//         return NULL;
+
+//     char *arr = malloc((size_t)a * sizeof(char));
+//     if (arr == NULL)
+//         return NULL;
+
+//     int i = 0;
+//     while (scanf("%c", &arr[i]) == 1 && arr[i] != '\n')
+//     {
+//         // 保证 arr[i] 和结尾的 '\0' 都有空间
+//         if (i + 1 >= a)
+//         {
+//             if (a >= MAX)
+//             {
+//                 printf("无法再扩容。\n");
+//                 free(arr);
+//                 return NULL;
+//             }
+
+//             int new_a = a * 2;
+//             if (new_a > MAX)
+//                 new_a = MAX;
+
+//             char *tmp = realloc(arr, new_a);
+//             if (tmp == NULL)
+//             {
+//                 free(arr);
+//                 return NULL;
+//             }
+//             arr = tmp;
+//             a = new_a;
+//         }
+//         i++;
+//     }
+
+//     if ((i + 1) > a)
+//     {
+//         char *tmp = realloc(arr, i + 1);
+//         if (tmp == NULL)
+//             return NULL;
+//         arr = tmp;
+//         a = i + 1;
+//     }
+
+//     arr[i] = '\0';
+//     return arr;
+// }
+// void my_error(char *arr)
+// {
+//     if (arr == NULL)
+//     {
+//         fprintf(stderr, "内存分配失败或字符串过长。\n");
+//     }
+// }
+// char *my_strcat(char *arr, const char *arr1)
+// {
+//     int a = strlen(arr) + strlen(arr1) + 1;
+//     int b = strlen(arr);
+//     char *tmp = realloc(arr, a);
+//     if (tmp == NULL)
+//     {
+//         my_error(arr);
+//         return NULL;
+//     }
+//     arr = tmp;
+
+//     for (int i = 0; i < a; i++)
+//     {
+//         arr[b + i] = arr1[i];
+//         if (arr1[i] == '\n')
+//             return arr;
+//     }
+
+//     arr[a] = '\0';
+// }
+
+// void my_printf(char *arr)
+// {
+
+//     for (int i = 0; arr[i] != '\0'; i++)
+//     {
+//         printf("%c", arr[i]);
+//     }
+// }
+
+// int main()
+// {
+//     char *arr = my_malloc(12);
+//     char *arr1 = my_malloc(12);
+
+//     my_strcat(arr, arr1);
+//     my_printf(arr);
+
+//     free(arr);
+//     free(arr1);
+//     return 0;
+// }
+
+// 模拟实现strstr
+// char *my_malloc(int a)
+// {
+//     if (a <= 0 || a > 120)
+//         return NULL;
+
+//     char *arr = malloc((size_t)a * sizeof(char));
+//     if (arr == NULL)
+//         return NULL;
+
+//     int i = 0;
+//     while (scanf("%c", &arr[i]) == 1 && arr[i] != '\n')
+//     {
+//         // 保证 arr[i] 和结尾的 '\0' 都有空间
+//         if (i + 1 >= a)
+//         {
+//             if (a >= 120)
+//             {
+//                 printf("无法再扩容。\n");
+//                 free(arr);
+//                 return NULL;
+//             }
+
+//             int new_a = a * 2;
+//             if (new_a > 120)
+//                 new_a = 120;
+
+//             char *tmp = realloc(arr, new_a);
+//             if (tmp == NULL)
+//             {
+//                 free(arr);
+//                 return NULL;
+//             }
+//             arr = tmp;
+//             a = new_a;
+//         }
+//         i++;
+//     }
+//     if ((i + 1) > a)
+//     {
+//         char *tmp = realloc(arr, i + 1);
+//         if (tmp == NULL)
+//             return NULL;
+//         arr = tmp;
+//         a = i + 1;
+//     }
+
+//     arr[i] = '\0';
+//     return arr;
+// }
+// void my_printf(char *arr)
+// {
+
+//     for (int i = 0; arr[i] != '\0'; i++)
+//     {
+//         printf("%c", arr[i]);
+//     }
+// }
+
+// int my_strlen(const char *arr)
+// {
+//     int count = 0;
+//     for (int i = 0; i >= 0; i++)
+//     {
+//         if (arr[i] != '\0')
+//         {
+//             count++;
+//         }
+//         else
+//         {
+//             break;
+//         }
+//     }
+
+//     return count;
+// }
+// char *my_strstr(const char *arr, const char *arr1)
+// {
+//     // 空串是任何字符串的子串，直接返回 arr
+//     if (arr1[0] == '\0')
+//         return (char *)arr;
+
+//     for (int i = 0; arr[i] != '\0'; i++)
+//     {
+//         int j = 0;
+//         // 从 arr[i] 开始逐个比较，直到不相等或模式串结束
+//         while (arr1[j] != '\0' && arr[i + j] == arr1[j])
+//             j++;
+
+//         // 模式串比较到 '\0'，说明完整匹配
+//         if (arr1[j] == '\0')
+//             return (char *)&arr[i];
+//     }
+
+//     return NULL;
+// }
+// int main()
+// {
+//     char *arr = my_malloc(12);
+//     char *arr1 = my_malloc(12);
+
+//     if (arr == NULL || arr1 == NULL)
+//     {
+//         free(arr);
+//         free(arr1);
+//         return 1;
+//     }
+
+//     char *arr2 = my_strstr(arr, arr1);
+//     if (arr2 != NULL)
+//         printf("%s %td", arr2, arr2 - arr);
+//     else
+//         printf("未找到");
+
+//     free(arr);
+//     free(arr1);
+
+//     return 0;
+// }
+
+// 模拟实现strncpy
+//  char *my_strncpy(char *dest, const char *src, size_t n)
+//  {
+//      size_t i = 0;
+//      while (i < n && src[i] != '\0') {
+//          dest[i] = src[i];
+//          i++;
+//      }
+//      while (i < n) {
+//          dest[i] = '\0';
+//          i++;
+//      }
+
+//     return dest;
+// }
+
+// int main(void)
+// {
+//     char a[10];
+//     char b[10];
+//     char c[10];
+
+//     my_strncpy(a, "hello", sizeof a);
+//     printf("a = \"%s\"\n", a);
+
+//     my_strncpy(b, "hello", 3);
+//     b[3] = '\0';   /* 手动补上结束符 */
+//     printf("b = \"%s\"\n", b);
+
+//     my_strncpy(c, "abc", sizeof c);
+//     printf("c bytes:");
+//     for (size_t i = 0; i < sizeof c; i++) {
+//         printf(" %d", (unsigned char)c[i]);
+//     }
+//     printf("\n");
+
+//     return 0;
+// }
+
+// 模拟实现strncat
+// char *my_strncat(char *dest, const char *src, size_t n)
+// {
+//     size_t i = 0;
+//     size_t j = 0;
+//     while (dest[i] != '\0')
+//     {
+//         i++;
+//     }
+//     while (j < n && src[j] != '\0')
+//     {
+//         dest[i] = src[j];
+//         i++;
+//         j++;
+//     }
+//     dest[i] = '\0';
+//     return dest;
+// }
+
+// int main(void)
+// {
+//     char a[20] = "Hello";
+//     my_strncat(a, " World", 6);
+//     printf("a = \"%s\"\n", a);
+//     return 0;
+// }
+
+// 模拟实现memcpy
+//  void *my_memcpy(void *dest, const void *src, size_t n)
+//  {
+//      unsigned char *d = (unsigned char *)dest;
+//      const unsigned char *s = (const unsigned char *)src;
+
+//     for (size_t i = 0; i < n; i++)
+//     {
+//         d[i] = s[i];
+//     }
+
+//     return dest;
+// }
+
+// struct Point
+// {
+//     int x;
+//     int y;
+// };
+
+// int main(void)
+// {
+//     /* 1. 复制字符串，包括结尾的 '\0' */
+//     char src[] = "Hello, memcpy!";
+//     char dest[sizeof src];
+
+//     my_memcpy(dest, src, sizeof src);
+//     printf("dest = \"%s\"\n", dest);
+
+//     /* 2. 复制整型数组 */
+//     int a[] = {1, 2, 3, 4, 5};
+//     int b[5] = {0};
+
+//     my_memcpy(b, a, sizeof a);
+//     printf("b =");
+//     for (size_t i = 0; i < 5; i++)
+//     {
+//         printf(" %d", b[i]);
+//     }
+//     printf("\n");
+
+//     /* 3. 复制结构体 */
+//     struct Point p1 = {10, 20};
+//     struct Point p2;
+
+//     my_memcpy(&p2, &p1, sizeof p1);
+//     printf("p2 = (%d, %d)\n", p2.x, p2.y);
+
+//     return 0;
+// }
+
+// 模拟实现memmove
+//  void *my_memmove(void *dest, const void *src, size_t n)
+//  {
+//      unsigned char *d = (unsigned char *)dest;
+//      const unsigned char *s = (const unsigned char *)src;
+
+//     if (d < s) {
+//         /* dest 在 src 前面：从前往后复制 */
+//         for (size_t i = 0; i < n; i++) {
+//             d[i] = s[i];
+//         }
+//     } else {
+//         /* dest 在 src 后面：从后往前复制 */
+//         for (size_t i = n; i > 0; i--) {
+//             d[i - 1] = s[i - 1];
+//         }
+//     }
+
+//     return dest;
+// }
+
+// int main(void)
+// {
+//     /* 1. dest 在 src 后面，内存重叠 */
+//     char s1[] = "abcdef";
+//     my_memmove(s1 + 2, s1, 4);
+//     printf("s1 = \"%s\"\n", s1);
+
+//     /* 2. dest 在 src 前面，内存重叠 */
+//     char s2[] = "abcdef";
+//     my_memmove(s2, s2 + 2, 4);
+//     printf("s2 = \"%s\"\n", s2);
+
+//     /* 3. 不重叠 */
+//     char s3[] = "hello";
+//     char d3[6];
+//     my_memmove(d3, s3, sizeof s3);
+//     printf("d3 = \"%s\"\n", d3);
+
+//     return 0;
+// }
+
+// 变种水仙花数 - Lily Number：把任意的数字，从中间拆分成两个数字，比如1461
+// 可以拆分成（1和461）,（14和61）,（146和1),如果所有拆分后的乘积之和等于自身，则是一个Lily Number。
+// 例如： 655 = 6 * 55 + 65 * 5
+// 1461 = 1*461 + 14*61 + 146*1
+// 求出 5位数中的所有 Lily Number。
+// int main()
+// {
+//     int num = 10000;
+//     for (; num < 99999; num++)
+//     {
+//         int i = 0;
+//         for (int tmp = num; tmp != 0; i++)
+//             tmp = tmp / 10;
+
+//         int n = 10;
+//         int sub = 0;
+//         for (int j = 0; j <= i - 1; j++)
+//         {
+//             sub += (num % n) * (num / n);
+//             n *= 10;
+//         }
+//         if (sub == num)
+//             printf("%d ", sub);
+//     }
+//     return 0;
+// }
+
+// // 有一个整数序列（可能有重复的整数），现删除指定的某一个整数，输出删除指定数字之后的序列，
+// //  序列中未被删除数字的前后位置没有发生改变。
+// //  若序列中有多个指定的数，需要一起删除。
+// int main()
+// {
+//     int n = 0;
+//     int a = 0;
+//     int count = 0;
+//     scanf("%d", &n);
+//     int *arr = malloc(sizeof(int) * n);
+
+//     for (int i = 0; i < n; i++)
+//     {
+//         scanf("%d", &arr[i]);
+//     }
+//     scanf("%d", &a);
+//     /* 一趟压缩：k 是写位置，也是保留下来的元素个数 */
+//     int k = 0;
+//     for (int i = 0; i < n; i++)
+//         if (arr[i] != a)
+//             arr[k++] = arr[i];
+
+//     for (int i = 0; i < k; i++) /* 用 k，不是 n */
+//         printf("%d ", arr[i]);
+
+//     return 0;
+// }
+
+// int is_little_endian(void)
+// {
+//     union
+//     {
+//         unsigned int  i;
+//         unsigned char c[sizeof(unsigned int)];
+//     } u;
+
+//     u.i = 1u;
+//     return u.c[0] == 1;   /* 小端 1，大端 0 */
+// }
+
+// int main(void)
+// {
+//     printf("%s\n", is_little_endian() ? "小端" : "大端");
+//     return 0;
+// }
+
+// `int main(void)
+// {
+//     /* 写：w 模式，不存在就创建、存在就清空 */
+//     FILE *fp = fopen("demo.txt", "w");
+//     if (fp == NULL) { perror("fopen"); return 1; }
+
+//     fprintf(fp, "%d %s\n", 2024, "hello");  /* 格式化写 */
+//     fputs("second line\n", fp);              /* 写字符串 */
+//     fputc('X', fp);                          /* 写单字符 */
+//     fclose(fp);
+
+//     /* 追加：a 模式 */
+//     fp = fopen("demo.txt", "a");
+//     fputs("\nappended\n", fp);
+//     fclose(fp);
+
+//     /* 读：逐行 */
+//     fp = fopen("demo.txt", "r");
+//     if (fp == NULL) { perror("fopen"); return 1; }
+
+//     char line[64];
+//     while (fgets(line, sizeof line, fp) != NULL)
+//         printf("读一行: %s", line);
+
+//     rewind(fp);                              /* 回到开头 */
+//     int year; char word[32];
+//     fscanf(fp, "%d %31s", &year, word);      /* 按格式解析 */
+//     printf("\n解析: year=%d word=%s\n", year, word);
+
+//     fseek(fp, 0, SEEK_END);                  /* 求文件大小 */
+//     printf("文件大小: %ld 字节\n", ftell(fp));
+//     fclose(fp);
+
+//     return 0;
+// }
+
+// int main(void)
+// {
+//     FILE *in = fopen("data.txt", "rb");        /* 源文件，只读 */
+//     if (in == NULL) { perror("data.txt"); return 1; }
+
+//     FILE *out = fopen("data_copy.txt", "wb");  /* 目标文件，写 */
+//     if (out == NULL) { perror("data_copy.txt"); fclose(in); return 1; }
+
+//     int ch;
+//     long count = 0;
+//     while ((ch = fgetc(in)) != EOF)            /* 读到文件结束 */
+//     {
+//         fputc(ch, out);
+//         count++;
+//     }
+
+//     fclose(in);
+//     fclose(out);
+//     printf("拷贝完成，共 %ld 字节\n", count);
+//     return 0;
+// }
+
+// 写一个宏，计算结构体中某变量相对于首地址的偏移，并给出说明
+// 考察：offsetof宏的实现
+#include <stddef.h>
+
+// /* 把「0 地址」强转成结构体指针，再取成员的地址，地址值本身就是偏移量 */
+// #define OFFSETOF(type, member) ((size_t)&(((type *)0)->member))
+
+// struct S
+// {
+//     char   a;   /*  0 */
+//     int    b;   /*  4  对齐到 4 */
+//     char   c;   /*  8 */
+//     double d;   /* 16  对齐到 8 */
+//     short  e;   /* 24 */
+// };
+
+// int main(void)
+// {
+//     printf("a=%zu b=%zu c=%zu d=%zu e=%zu\n",
+//            OFFSETOF(struct S, a), OFFSETOF(struct S, b),
+//            OFFSETOF(struct S, c), OFFSETOF(struct S, d),
+//            OFFSETOF(struct S, e));
+
+//     printf("与 offsetof 一致: %s\n",
+//            OFFSETOF(struct S, d) == offsetof(struct S, d) ? "YES" : "NO");
+//     return 0;
+// }
+
+// 写一个宏，可以将一个整数的二进制位的奇数位和偶数位交换。
+/* 位编号从 0（最低位）开始：偶数位掩码 0x55555555，奇数位掩码 0xAAAAAAAA */
+// #define SWAP_OE(x) ((((x) & 0xAAAAAAAAu) >> 1) | (((x) & 0x55555555u) << 1))
+
+// /* 参考实现：逐位搬家，用来验证宏的结果 */
+// static unsigned int ref(unsigned int x)
+// {
+//     unsigned int r = 0;
+//     for (int i = 0; i < 32; i++)
+//         if (x & (1u << i))
+//             r |= (i % 2 == 0) ? (1u << (i + 1)) : (1u << (i - 1));
+//     return r;
+// }
+
+// /* 打印 32 位二进制 */
+// static void bin(unsigned int x)
+// {
+//     for (int i = 31; i >= 0; i--)
+//         printf("%d", (x >> i) & 1);
+// }
+
+// int main(void)
+// {
+//     unsigned int t[] = { 10u, 1u, 0x12345678u, 0xFFFFFFFFu };
+
+//     for (int k = 0; k < 4; k++)
+//     {
+//         unsigned int x = t[k];
+//         unsigned int y = SWAP_OE(x);
+
+//         printf("x = 0x%08X  ", x);  bin(x);  printf("\n");
+//         printf("y = 0x%08X  ", y);  bin(y);  printf("\n");
+//         printf("与参考实现一致: %s\n\n", y == ref(x) ? "YES" : "NO");
+//     }
+
+//     return 0;
+// }
